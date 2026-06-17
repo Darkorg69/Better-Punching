@@ -1,0 +1,9 @@
+// 1.20.1	2025-09-29T03:35:46.2617322	Better Punching/Recipes
+5c79eb0a212a8a3428c7fdc2ae01f1bc0cb0599f data\betterpunching\recipes\flint_dagger.json
+44f6614403d039c2bb6942a1bede84b2ae0cc60f data\betterpunching\recipes\flint_pick.json
+7288cdfa0104bfe4476d5b07d2a41d8456bc8f80 data\betterpunching\advancements\recipes\tools\flint_pick.json
+375272e473c797b94c196602932af8413669d6d9 data\betterpunching\advancements\recipes\tools\flint_hatchet.json
+37ecca10e047b587a63bd15e6760c9a34bb38289 data\betterpunching\recipes\flint_spade.json
+da5077c7533d01a308cb048f1d58a9b2a25fb38b data\betterpunching\advancements\recipes\combat\flint_dagger.json
+4dd41c7e945e010a00d3b14203e46dbc35bacf89 data\betterpunching\advancements\recipes\tools\flint_spade.json
+e3a258631e37948cd89e93d8280b5b9aed123ca3 data\betterpunching\recipes\flint_hatchet.json

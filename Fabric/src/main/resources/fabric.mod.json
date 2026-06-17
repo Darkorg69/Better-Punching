@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "${authors}"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "${license}",
+  "icon": "${mod_id}.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "darkorg.betterpunching.fabric.BetterPunchingFabric"
+    ],
+    "client": [
+      "darkorg.betterpunching.fabric.BetterPunchingFabricClient"
+    ],
+    "server": [
+      "darkorg.betterpunching.fabric.BetterPunchingFabricServer"
+    ],
+    "fabric-datagen": [
+      "darkorg.betterpunching.fabric.BetterPunchingFabricDataGenerator"
+    ]
+  },
+  "mixins": [
+    "${mod_id}.common.mixins.json",
+    "${mod_id}.fabric.mixins.json"
+  ],
+  "accessWidener": "betterpunching.accesswidener",
+  "depends": {
+    "java": ">=17",
+    "minecraft": "${minecraft_version}",
+    "fabricloader": ">=${fabric_loader_version}"
+  },
+  "suggests": {
+    "another-mod": "*"
+  }
+}
