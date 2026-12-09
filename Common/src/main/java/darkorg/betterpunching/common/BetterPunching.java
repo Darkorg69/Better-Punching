@@ -1,5 +1,6 @@
 package darkorg.betterpunching.common;
 
+import darkorg.betterpunching.common.config.BetterPunchingConfig;
 import darkorg.betterpunching.common.platform.Services;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,11 +14,9 @@ public class BetterPunching {
         LOGGER.debug("COMMON initialization started on {}! We are currently in a {} environment!",
                 Services.PLATFORM_HELPER.getPlatformName(), Services.PLATFORM_HELPER.getEnvironmentName());
 
-        Services.CONFIG_HELPER.initServerConfigs();
-        Services.CONFIG_HELPER.initListeners();
-
+        BetterPunchingConfig.registerAll();
+        LOGGER.debug("Registered configs for mod: {}", BetterPunching.MOD_ID);
         Services.REGISTRY_HELPER.initRegistries();
-
         Services.EVENT_HELPER.initListeners();
     }
 
@@ -25,9 +24,7 @@ public class BetterPunching {
         LOGGER.debug("CLIENT initialization started on {}! We are currently in a {} environment!",
                 Services.PLATFORM_HELPER.getPlatformName(), Services.PLATFORM_HELPER.getEnvironmentName());
 
-        Services.CONFIG_HELPER.initClientConfigs();
-
-        Services.EVENT_HELPER.initListeners();
+        Services.EVENT_HELPER.initClientListeners();
     }
 
     public static void initServer() {

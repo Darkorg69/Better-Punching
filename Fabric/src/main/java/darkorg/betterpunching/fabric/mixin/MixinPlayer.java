@@ -12,6 +12,10 @@ import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 @Mixin(value = Player.class, priority = 999)
 public abstract class MixinPlayer {
+    /**
+     * Fabric bridge: replays the captured vanilla speed through
+     * {@link FabricPlayerEvent#GET_DESTROY_SPEED}.
+     */
     @Inject(method = "getDestroySpeed", at = @At(value = "RETURN"), cancellable = true, locals = LocalCapture.CAPTURE_FAILSOFT)
     public void Player_getDestroySpeed(BlockState pBlockState, CallbackInfoReturnable<Float> pCallbackInfoReturnable, float pOriginalSpeed) {
         Player player = (Player) (Object) this;

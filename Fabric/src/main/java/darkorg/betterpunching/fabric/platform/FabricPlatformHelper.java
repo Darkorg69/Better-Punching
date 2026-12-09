@@ -12,11 +12,6 @@ public final class FabricPlatformHelper implements IPlatformHelper {
     }
 
     @Override
-    public boolean isModLoaded(String modId) {
-        return FabricLoader.getInstance().isModLoaded(modId);
-    }
-
-    @Override
     public boolean isDevelopmentEnvironment() {
         return FabricLoader.getInstance().isDevelopmentEnvironment();
     }
@@ -24,10 +19,5 @@ public final class FabricPlatformHelper implements IPlatformHelper {
     @Override
     public Path getGameDirectory() {
         return FabricLoader.getInstance().getGameDir();
-    }
-
-    @Override
-    public Path getConfigDirectory() {
-        return FabricLoader.getInstance().getConfigDir();
     }
 }

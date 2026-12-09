@@ -1,0 +1,14 @@
+{
+  "death.attack.betterpunching.bleeding": "%1$s bled to death.",
+  "death.attack.betterpunching.cactus_punch.block": "%1$s pricked themselves on %2$s.",
+  "death.attack.betterpunching.glass_break.block": "%1$s was shattered by the consequences of breaking %2$s.",
+  "death.attack.betterpunching.invalid_punch.block": "%1$s punched %2$s too hard.",
+  "death.attack.betterpunching.splinter": "%1$s died from a splinter in their hand.",
+  "death.attack.betterpunching.wood_punch.block": "%1$s discovered that %2$s is harder than their fists.",
+  "effect.betterpunching.bleeding": "Bleeding",
+  "effect.betterpunching.splinter": "Splinter",
+  "item.betterpunching.flint_dagger": "Flint Dagger",
+  "item.betterpunching.flint_hatchet": "Flint Hatchet",
+  "item.betterpunching.flint_pick": "Flint Pick",
+  "item.betterpunching.flint_spade": "Flint Spade"
+}

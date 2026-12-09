@@ -1,8 +1,6 @@
 package darkorg.betterpunching.forge.platform;
 
 import darkorg.betterpunching.common.platform.services.IPlatformHelper;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.loading.FMLConfig;
 import net.minecraftforge.fml.loading.FMLLoader;
 import net.minecraftforge.fml.loading.FMLPaths;
 
@@ -15,11 +13,6 @@ public final class ForgePlatformHelper implements IPlatformHelper {
     }
 
     @Override
-    public boolean isModLoaded(String modId) {
-        return ModList.get().isLoaded(modId);
-    }
-
-    @Override
     public boolean isDevelopmentEnvironment() {
         return !FMLLoader.isProduction();
     }
@@ -27,10 +20,5 @@ public final class ForgePlatformHelper implements IPlatformHelper {
     @Override
     public Path getGameDirectory() {
         return FMLPaths.GAMEDIR.get();
-    }
-
-    @Override
-    public Path getConfigDirectory() {
-        return this.getGameDirectory().resolve(FMLConfig.defaultConfigPath());
     }
 }

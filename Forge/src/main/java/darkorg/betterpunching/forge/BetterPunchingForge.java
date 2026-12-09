@@ -11,7 +11,6 @@ public class BetterPunchingForge {
 
     public BetterPunchingForge(FMLJavaModLoadingContext pFMLJavaModLoadingContext) {
         MOD_EVENT_BUS = pFMLJavaModLoadingContext.getModEventBus();
-
         BetterPunching.init();
         BetterPunching.initClient();
         BetterPunching.initServer();

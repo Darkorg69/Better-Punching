@@ -1,98 +1,67 @@
 plugins {
-    id 'idea'
-    id 'net.minecraftforge.gradle' version '[6.0.43,6.2)'
-    id 'org.parchmentmc.librarian.forgegradle' version '1.+'
-    id 'org.spongepowered.mixin' version '0.7-SNAPSHOT'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.148'
 }
+
 base {
-    archivesName = "${mod_id}-${minecraft_version}-forge-${mod_version}"
-}
-mixin {
-    add(sourceSets.main, "${mod_id}.refmap.json")
-    config("${mod_id}.common.mixins.json")
-    config("${mod_id}.forge.mixins.json")
+    archivesName = "${mod_id}-${minecraft_version}-forge"
 }
 
-minecraft {
-    mappings channel: "parchment", version: "${parchment_version}-${minecraft_version}"
+legacyForge {
+    enable {
+        setForgeVersion("${minecraft_version}-${forge_version}")
+    }
 
-    copyIdeResources = true
+    parchment {
+        minecraftVersion = minecraft_version
+        mappingsVersion = parchment_version
+    }
 
-    if (file('src/main/resources/META-INF/accesstransformer.cfg').exists()) {
-        accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+    mods {
+        create(mod_id) {
+            sourceSet(sourceSets.main)
+        }
     }
 
     runs {
-        client {
-            workingDirectory project.file('run')
-            ideaModule "${rootProject.name}.${project.name}.main"
-            taskName 'Client'
-            property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
-            mods {
-                modClientRun {
-                    source sourceSets.main
-                    source project(':Common').sourceSets.main
-                }
-            }
+        create('client') {
+            client()
+            gameDirectory = file('run')
         }
-
-        server {
-            workingDirectory project.file('run')
-            ideaModule "${rootProject.name}.${project.name}.main"
-            taskName 'Server'
-            property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
-            mods {
-                modServerRun {
-                    source sourceSets.main
-                    source project(':Common').sourceSets.main
-                }
-            }
-        }
-
-        data {
-            workingDirectory project.file('run')
-            ideaModule "${rootProject.name}.${project.name}.main"
-            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
-            taskName 'Data'
-            property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
-            mods {
-                modDataRun {
-                    source sourceSets.main
-                    source project(':Common').sourceSets.main
-                }
-            }
+        create('server') {
+            server()
+            gameDirectory = file('run')
+            programArguments.add('nogui')
         }
     }
 }
 
-sourceSets.main.resources.srcDir 'src/generated/resources'
+sourceSets.main.resources.srcDir '../Common/src/generated/resources'
+sourceSets.main.resources.exclude '.cache/**'
+sourceSets.main.java.srcDir '../Common/src/main/java'
 
-dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    compileOnly project(':Common')
-
-    annotationProcessor('org.spongepowered:mixin:0.8.5-SNAPSHOT:processor')
-
-    // compile against the JEI API but do not include it at runtime
-    compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"))
-    compileOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"))
-    // at runtime, use the full JEI jar for Forge
-    runtimeOnly(fg.deobf("mezz.jei:jei-${minecraft_version}-forge:${jei_version}"))
-
-    runtimeOnly(fg.deobf("fuzs.forgeconfigscreens:forgeconfigscreens-forge:8.0.2"))
-
-    implementation fg.deobf("curse.maven:jade-324717:5493390")
+repositories {
+    maven { url = 'https://jitpack.io' }
 }
 
-tasks.withType(JavaCompile).configureEach {
-    source(project(":Common").sourceSets.main.allSource)
+dependencies {
+    modImplementation "com.github.Darkorg69.LightConfig:lightconfig-forge:${lightconfig_version}"
+
+
+    modRuntimeOnly("curse.maven:jade-324717:${jade_forge}")
+    modRuntimeOnly("curse.maven:mezzconfig-1689768:${mezzconfig_forge}")
+    modRuntimeOnly("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
+
+    annotationProcessor "org.spongepowered:mixin:0.8.5:processor"
+}
+
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.common.mixins.json"
+    config "${mod_id}.forge.mixins.json"
 }
 
 processResources {
-    from project(":Common").sourceSets.main.resources
+    from '../Common/src/main/resources'
 }
 
 jar.finalizedBy('reobfJar')
@@ -101,4 +70,15 @@ sourceSets.each {
     def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
     it.output.resourcesDir = dir
     it.java.destinationDirectory = dir
+}
+
+def forgeLibs = rootProject.layout.buildDirectory.dir("libs/forge")
+
+sourcesJar {
+    destinationDirectory.set(forgeLibs)
+}
+tasks.matching { it.name == 'reobfJar' }.configureEach {
+    if (it instanceof AbstractArchiveTask) {
+        it.destinationDirectory.set(forgeLibs)
+    }
 }

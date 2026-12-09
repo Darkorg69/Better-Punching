@@ -1,0 +1,5 @@
+// 1.20.1	2026-12-08T19:25:41.1780898	Better Punching/Tags for minecraft:block
+1924dee7dda4596c583f979a4066787ac2175df1 data\betterpunching\tags\blocks\glass.json
+50f763164730a844508d8478ab33a899003f4821 data\betterpunching\tags\blocks\cactus.json
+84d85e79446c1ef9c3132037cd726358e17b1268 data\minecraft\tags\blocks\mineable\pickaxe.json
+13fc2771d52027cbb9095d2d066659c7f784e7b3 data\betterpunching\tags\blocks\wood.json

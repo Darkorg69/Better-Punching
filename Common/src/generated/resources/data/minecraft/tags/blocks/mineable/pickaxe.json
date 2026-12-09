@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:beacon",
+    "minecraft:reinforced_deepslate",
+    "minecraft:frosted_ice",
+    "minecraft:tinted_glass"
+  ]
+}

@@ -1,66 +1,144 @@
 package darkorg.betterpunching.common.config;
 
 import darkorg.betterpunching.common.BetterPunching;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.common.ForgeConfigSpec.ConfigValue;
+import darkorg.lightconfig.common.LightConfig;
+import darkorg.lightconfig.common.api.ConfigBuilder;
+import darkorg.lightconfig.common.api.ConfigRegistry;
+import darkorg.lightconfig.common.api.ModConfig;
+import darkorg.lightconfig.common.impl.value.BooleanValue;
+import darkorg.lightconfig.common.impl.value.FloatValue;
+import darkorg.lightconfig.common.impl.value.IntValue;
+import darkorg.lightconfig.common.impl.value.ListStringValue;
 import org.apache.commons.lang3.tuple.Pair;
 
-import static net.minecraftforge.common.ForgeConfigSpec.Builder;
+import java.util.List;
 
-public abstract class BetterPunchingConfig {
+public final class BetterPunchingConfig {
+    public static final Effects EFFECTS;
     public static final Gameplay GAMEPLAY;
-    public static final ForgeConfigSpec GAMEPLAY_SPEC;
-    public static final String GAMEPLAY_CONFIG_FILE_NAME = BetterPunching.MOD_ID + "-gameplay.toml";
+    public static final BlockOverrides BLOCK_CHECKS;
+    public static final ToolOverrides TOOL_OVERRIDES;
+    private static final ModConfig EFFECT_SPEC;
+    private static final ModConfig GAMEPLAY_SPEC;
+    private static final ModConfig BLOCK_CHECKS_SPEC;
+    private static final ModConfig TOOL_OVERRIDES_SPEC;
 
     static {
-        final Pair<Gameplay, ForgeConfigSpec> specPair = new Builder().configure(Gameplay::new);
-        GAMEPLAY = specPair.getLeft();
-        GAMEPLAY_SPEC = specPair.getRight();
+        final Pair<Gameplay, ModConfig> gameplay = ConfigRegistry.configureServer(BetterPunching.MOD_ID, "gameplay", Gameplay::new);
+        GAMEPLAY = gameplay.getLeft();
+        GAMEPLAY_SPEC = gameplay.getRight();
+        final Pair<Effects, ModConfig> effects = ConfigRegistry.configureServer(BetterPunching.MOD_ID, "effects", Effects::new);
+        EFFECTS = effects.getLeft();
+        EFFECT_SPEC = effects.getRight();
+        final Pair<BlockOverrides, ModConfig> blockChecks = ConfigRegistry.configureServer(BetterPunching.MOD_ID, "block-overrides", BlockOverrides::new);
+        BLOCK_CHECKS = blockChecks.getLeft();
+        BLOCK_CHECKS_SPEC = blockChecks.getRight();
+        final Pair<ToolOverrides, ModConfig> toolOverrides = ConfigRegistry.configureServer(BetterPunching.MOD_ID, "tool-overrides", ToolOverrides::new);
+        TOOL_OVERRIDES = toolOverrides.getLeft();
+        TOOL_OVERRIDES_SPEC = toolOverrides.getRight();
     }
 
-    public static class Gameplay {
-        public final ConfigValue<Boolean> invalidPunchEnabled;
-        public final ConfigValue<Boolean> punchWoodEnabled;
-        public final ConfigValue<Boolean> punchGlassEnabled;
-        public final ConfigValue<Boolean> punchCactusEnabled;
+    public static void registerAll() {
+        LightConfig.register(EFFECT_SPEC);
+        LightConfig.register(GAMEPLAY_SPEC);
+        LightConfig.register(BLOCK_CHECKS_SPEC);
+        LightConfig.register(TOOL_OVERRIDES_SPEC);
+    }
 
-        public final ConfigValue<Double> invalidPunchDamage;
-        public final ConfigValue<Double> splinterDamage;
-        public final ConfigValue<Double> bleedingDamage;
+    public static final class Effects {
+        public final BooleanValue splinterFromWood;
+        public final BooleanValue splinterFromCactus;
+        public final IntValue splinterDuration;
+        public final FloatValue splinterDamage;
+        public final BooleanValue bleedingEffect;
+        public final IntValue bleedingDuration;
+        public final FloatValue bleedingDamage;
+        public final BooleanValue weaknessEffect;
+        public final IntValue weaknessDuration;
+        public final BooleanValue miningFatigueEffect;
+        public final IntValue miningFatigueDuration;
 
-        public final ConfigValue<Integer> splinterDuration;
-        public final ConfigValue<Integer> bleedingDuration;
-        public final ConfigValue<Integer> weaknessDuration;
 
-        public final ConfigValue<Integer> splinterAmplifier;
-        public final ConfigValue<Integer> bleedingAmplifier;
-        public final ConfigValue<Integer> weaknessAmplifier;
-        public final ConfigValue<Integer> miningFatigueAmplifier;
-        public final ConfigValue<Integer> miningFatigueDuration;
+        public Effects(ConfigBuilder pBuilder) {
+            this.splinterFromWood = pBuilder.define("splinterFromWood", true, "Apply Splinter while punching wood");
+            this.splinterFromCactus = pBuilder.define("splinterFromCactus", true, "Apply Splinter while punching cactus");
+            this.splinterDuration = pBuilder.defineInRange("splinterDuration", 10, 0, 1000000, "Splinter duration in seconds");
+            this.splinterDamage = pBuilder.defineInRange("splinterDamage", 1.0F, 0.0F, 100.0F, "Damage per Splinter effect tick");
+            this.bleedingEffect = pBuilder.define("bleedingEffect", true, "Apply Bleeding when breaking glass bare-handed");
+            this.bleedingDuration = pBuilder.defineInRange("bleedingDuration", 10, 2, 1000000, "Bleeding duration in seconds");
+            this.bleedingDamage = pBuilder.defineInRange("bleedingDamage", 1.0F, 0.0F, 100.0F, "Damage per Bleeding effect tick");
+            this.weaknessEffect = pBuilder.define("weaknessEffect", true, "Apply Weakness while punching a block that requires a correct tool");
+            this.weaknessDuration = pBuilder.defineInRange("weaknessDuration", 10, 0, 1000000, "Weakness duration in seconds");
+            this.miningFatigueEffect = pBuilder.define("miningFatigueEffect", true, "Apply Mining Fatigue while punching a block that requires a correct tool");
+            this.miningFatigueDuration = pBuilder.defineInRange("miningFatigueDuration", 10, 0, 1000000, "Mining Fatigue duration in seconds.");
+        }
+    }
 
-        Gameplay(ForgeConfigSpec.Builder pBuilder) {
-            pBuilder.push("Welcome to the Better Punching mod server configuration file");
+    public static final class Gameplay {
+        public final BooleanValue disablePunchingWood;
+        public final BooleanValue disablePunchingCactus;
+        public final BooleanValue enableWoodPunchDamage;
+        public final FloatValue woodPunchDamage;
+        public final BooleanValue enableCactusPunchDamage;
+        public final FloatValue cactusPunchDamage;
+        public final BooleanValue enableGlassBreakDamage;
+        public final FloatValue glassBreakDamage;
+        public final BooleanValue enableInvalidPunchDamage;
+        public final BooleanValue fragileGlass;
+        public final FloatValue invalidPunchDamage;
+        public final BooleanValue fireFromBlocks;
+        public final IntValue fireDurationBlock;
+        public final BooleanValue fireFromFluids;
+        public final IntValue fireDurationFluid;
 
-            punchWoodEnabled = pBuilder.comment("Set to false to disable the ''Punching Wood'' feature.").define("punchWoodEnabled", true);
-            punchGlassEnabled = pBuilder.comment("Set to false to disable the ''Punching Glass'' feature.").define("punchGlassEnabled", true);
-            punchCactusEnabled = pBuilder.comment("Set to false to disable the ''Punching Cactus'' feature.").define("punchCactusEnabled", true);
-            invalidPunchEnabled = pBuilder.comment("Set to false to disable the ''Invalid Punching'' feature.").define("invalidPunchEnabled", true);
+        public Gameplay(ConfigBuilder pBuilder) {
+            this.disablePunchingWood = pBuilder.define("woodRequiresCorrectTool", true, "Define if wood requires a correct tool");
+            this.disablePunchingCactus = pBuilder.define("disablePunchingCactus", true, "Prevents breaking cactus bare-handed unless sneaking");
+            this.enableWoodPunchDamage = pBuilder.define("enableWoodPunchDamage", true, "Deal damage while punching wood bare-handed");
+            this.woodPunchDamage = pBuilder.defineInRange("woodPunchDamage", 1.0F, 0.0F, 100.0F, "Damage dealt while punching wood bare-handed");
+            this.enableCactusPunchDamage = pBuilder.define("enableCactusPunchDamage", true, "Deal damage while punching cactus bare-handed");
+            this.cactusPunchDamage = pBuilder.defineInRange("cactusPunchDamage", 1.0F, 0.0F, 100.0F, "Damage dealt while punching cactus bare-handed");
+            this.enableGlassBreakDamage = pBuilder.define("enableGlassBreakDamage", true, "Deal damage when breaking glass bare-handed");
+            this.glassBreakDamage = pBuilder.defineInRange("glassBreakDamage", 1.0F, 0.0F, 100.0F, "Damage dealt when breaking glass bare-handed");
+            this.enableInvalidPunchDamage = pBuilder.define("enableInvalidPunchDamage", true, "Deal damage when punching a block that requires a correct tool");
+            this.invalidPunchDamage = pBuilder.defineInRange("invalidPunchDamage", 2.0F, 0.0F, 100.0F, "Damage dealt while punching a block that requires a correct tool");
+            this.fragileGlass = pBuilder.define("fragileGlass", true, "Define if glass breaks (shatters) instantly");
+            this.fireFromBlocks = pBuilder.define("fireFromBlocks", true, "Set the player on fire when bare-hand punching a hot block");
+            this.fireFromFluids = pBuilder.define("fireFromFluids", true, "Set the player on fire when punching through a hot fluid");
+            this.fireDurationBlock = pBuilder.defineInRange("fireDurationBlock", 3, 0, 1000000, "Fire duration in seconds (block)");
+            this.fireDurationFluid = pBuilder.defineInRange("fireDurationFluid", 5, 0, 1000000, "Fire duration in seconds (fluid)");
+        }
+    }
 
-            splinterDamage = pBuilder.comment("Set how much damage should the player take from the Splinter effect").defineInRange("splinterDamage", 1.0, 0.0, Float.MAX_VALUE);
-            bleedingDamage = pBuilder.comment("Set how much damage should the player take from the Bleeding effect").defineInRange("bleedingDamage", 1.0, 0.0, Float.MAX_VALUE);
-            invalidPunchDamage = pBuilder.comment("Set how much damage should the player take from punching the wrong block.").defineInRange("invalidPunchDamage", 1.0, 0.0, Float.MAX_VALUE);
+    public static final class ToolOverrides {
+        public final ListStringValue requiresCorrectTool;
+        public final ListStringValue hasNoCorrectTool;
 
-            splinterDuration = pBuilder.comment("Set how long should the Splinter effect last in seconds").defineInRange("splinterDuration", 10, 0, 1000000);
-            bleedingDuration = pBuilder.comment("Set how long should the Bleeding effect last in seconds").defineInRange("bleedingDuration", 10, 0, 1000000);
-            weaknessDuration = pBuilder.comment("Set how long should the Weakness effect last in seconds").defineInRange("weaknessDuration", 10, 0, 1000000);
-            miningFatigueDuration = pBuilder.comment("Set how long should the Mining Fatigue effect last in seconds").defineInRange("miningFatigueDuration", 10, 0, 1000000);
+        public ToolOverrides(ConfigBuilder pBuilder) {
+            this.requiresCorrectTool = pBuilder.defineList("requiresCorrectTool", ConfigDefaults.REQUIRES_CORRECT_TOOL, "Define blocks to require a correct tool. Accepts block IDs and #tags.");
+            this.hasNoCorrectTool = pBuilder.defineList("hasNoCorrectTool", ConfigDefaults.HAS_NO_CORRECT_TOOL, "Define blocks to NOT require a correct tool. Accepts block IDs and #tags.");
+        }
+    }
 
-            splinterAmplifier = pBuilder.comment("Set the amplifier for the Splinter effect").defineInRange("splinterAmplifier", 0, 0, 255);
-            bleedingAmplifier = pBuilder.comment("Set the amplifier for the Bleeding effect").defineInRange("bleedingAmplifier", 0, 0, 255);
-            weaknessAmplifier = pBuilder.comment("Set the amplifier for the Weakness effect").defineInRange("weaknessAmplifier", 0, 0, 255);
-            miningFatigueAmplifier = pBuilder.comment("Set the amplifier for the Mining Fatigue effect").defineInRange("miningFatigueAmplifier", 0, 0, 255);
+    public static final class BlockOverrides {
+        public final ListStringValue woodWhitelist;
+        public final ListStringValue woodBlacklist;
+        public final ListStringValue cactusWhitelist;
+        public final ListStringValue cactusBlacklist;
+        public final ListStringValue glassWhitelist;
+        public final ListStringValue glassBlacklist;
+        public final ListStringValue hotBlocks;
+        public final ListStringValue hotFluids;
 
-            pBuilder.pop();
+        public BlockOverrides(ConfigBuilder pBuilder) {
+            this.woodWhitelist = pBuilder.defineList("woodWhitelist", List.of(), "Define blocks treated as wood. Accepts: block_id || #block_tag");
+            this.woodBlacklist = pBuilder.defineList("woodBlacklist", List.of(), "Define blocks NOT treated as wood. Accepts: block_id || #block_tag");
+            this.cactusWhitelist = pBuilder.defineList("cactusWhitelist", List.of(), "Define blocks treated as cactus. Accepts: block_id || #block_tag");
+            this.cactusBlacklist = pBuilder.defineList("cactusBlacklist", List.of(), "Define blocks NOT treated as cactus. Accepts: block_id || #block_tag");
+            this.glassWhitelist = pBuilder.defineList("glassWhitelist", List.of(), "Define blocks treated as glass. Accepts: block_id || #block_tag");
+            this.glassBlacklist = pBuilder.defineList("glassBlacklist", List.of(), "Define blocks NOT treated as glass. Accepts: block_id || #block_tag");
+            this.hotBlocks = pBuilder.defineList("hotBlocks", ConfigDefaults.HOT_BLOCKS, "Define hot blocks. Accepts: block_id");
+            this.hotFluids = pBuilder.defineList("hotFluids", ConfigDefaults.HOT_FLUIDS, "Define hot fluids. Accepts: fluid_id");
         }
     }
 }

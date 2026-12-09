@@ -1,16 +1,19 @@
 plugins {
-    id 'fabric-loom' version '1.10-SNAPSHOT'
+    id 'fabric-loom' version '1.19-SNAPSHOT'
 }
 
 base {
-    archivesName = "${mod_id}-${minecraft_version}-fabric-${mod_version}"
+    archivesName = "${mod_id}-${minecraft_version}-fabric"
 }
 
 fabricApi {
-    configureDataGeneration()
+    configureDataGeneration {
+        outputDirectory.set(file('../Common/src/generated/resources'))
+    }
 }
 
 repositories {
+    maven { url = 'https://jitpack.io' }
     maven {
         name = 'ParchmentMC'
         url = 'https://maven.parchmentmc.org'
@@ -24,7 +27,6 @@ repositories {
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
 
-    //mappings loom.officialMojangMappings()
     mappings loom.layered() {
         officialMojangMappings()
         parchment("org.parchmentmc.data:parchment-${minecraft_version}:${parchment_version}@zip")
@@ -32,57 +34,78 @@ dependencies {
 
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+    modImplementation "com.github.Darkorg69.LightConfig:lightconfig-fabric:${lightconfig_version}"
 
-    compileOnly project(':Common')
-    // compile against the JEI API but do not include it at runtime
-    modCompileOnlyApi("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
-    modCompileOnlyApi("mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}")
-    // at runtime, use the full JEI jar for Fabric
-    modRuntimeOnly("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}")
+    // The JitPack Light Config Fabric artifact does not bundle night-config, so provide it in dev.
+    implementation "com.electronwill.night-config:core:${nightconfig_version}"
+    implementation "com.electronwill.night-config:toml:${nightconfig_version}"
 
-    modApi "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${fcap_version}"
-    modLocalRuntime "fuzs.forgeconfigscreens:forgeconfigscreens-fabric:${forge_config_screens_version}"
-
-    modApi("com.terraformersmc:modmenu:7.2.2") {
+    modRuntimeOnly("com.terraformersmc:modmenu:${modmenu_version}") {
         exclude(module: "fabric-api")
     }
-
-    modImplementation "curse.maven:jade-324717:5530010"
+    modRuntimeOnly("curse.maven:jade-324717:${jade_fabric}")
+    modRuntimeOnly("curse.maven:mezzconfig-1689768:${mezzconfig_fabric}")
+    modRuntimeOnly("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}")
 }
 
 loom {
-    if (project(':Common').file("src/main/resources/${mod_id}.accesswidener").exists()) {
-        accessWidenerPath.set(project(':Common').file("src/main/resources/${mod_id}.accesswidener"))
-    }
+    accessWidenerPath.set(file('../Common/src/main/resources/betterpunching.accesswidener'))
 
     mixin {
         defaultRefmapName.set("${mod_id}.refmap.json")
+        useLegacyMixinAp.set(true)
     }
 
     runs {
         client {
             client()
-            setConfigName("Client")
-            ideConfigGenerated(true)
-            runDir("run")
+            getDisplayName().set("Client")
+            getGenerateRunConfig().set(true)
+            getRunDirectory().set(getProject().file("run"))
         }
         server {
             server()
-            setConfigName("Server")
-            ideConfigGenerated(true)
-            runDir("run")
+            getDisplayName().set("Server")
+            getGenerateRunConfig().set(true)
+            getRunDirectory().set(getProject().file("run"))
         }
     }
 }
 
-tasks.withType(JavaCompile).configureEach {
-    source(project(":Common").sourceSets.main.allSource)
+sourceSets {
+    main {
+        java { srcDir '../Common/src/main/java' }
+        resources { srcDir '../Common/src/main/resources' }
+    }
 }
 
-processResources {
-    from(project(":Common").sourceSets.main.resources)
+def fabricLibs = rootProject.layout.buildDirectory.dir("libs/fabric")
+def commonLibs = rootProject.layout.buildDirectory.dir("libs/common")
+
+remapJar {
+    destinationDirectory.set(fabricLibs)
+}
+tasks.register('fabricSourcesJar', Jar) {
+    archiveBaseName = "${mod_id}-${minecraft_version}-fabric"
+    archiveClassifier = 'sources'
+    destinationDirectory.set(fabricLibs)
+    from sourceSets.main.allSource
 }
 
+tasks.register('commonJar', Jar) {
+    archiveBaseName = "${mod_id}-${minecraft_version}-common"
+    destinationDirectory.set(commonLibs)
+    from(sourceSets.main.output) {
+        include 'darkorg/betterpunching/common/**'
+    }
+}
+tasks.register('commonSourcesJar', Jar) {
+    archiveBaseName = "${mod_id}-${minecraft_version}-common"
+    archiveClassifier = 'sources'
+    destinationDirectory.set(commonLibs)
+    from fileTree('../Common/src/main/java')
+}
 
-
-
+tasks.named('assemble') {
+    dependsOn 'fabricSourcesJar', 'commonJar', 'commonSourcesJar'
+}

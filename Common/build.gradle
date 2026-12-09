@@ -1,23 +1,9 @@
+// Common is intentionally NOT a Gradle subproject (see settings.gradle).
+// Its sources are compiled directly into Fabric (as a source dir) and Forge
+// (via the compileJava source), so it needs no plugin or Minecraft dependency.
 plugins {
-    id 'org.spongepowered.gradle.vanilla' version '0.2.1-SNAPSHOT'
+    id 'java'
 }
 
-base {
-    archivesName = "${mod_id}-${minecraft_version}-common-${mod_version}"
-}
-
-dependencies {
-    implementation "fuzs.forgeconfigapiport:forgeconfigapiport-common:${fcap_version}"
-}
-
-minecraft {
-    version(minecraft_version)
-
-    if (file("src/main/resources/${mod_id}.accesswidener").exists()) {
-        accessWideners(file("src/main/resources/${mod_id}.accesswidener"))
-    }
-}
-
-dependencies {
-    compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
-}
+tasks.named('compileJava') { enabled = false }
+tasks.named('jar') { enabled = false }

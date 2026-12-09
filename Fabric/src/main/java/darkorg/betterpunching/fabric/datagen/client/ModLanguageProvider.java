@@ -14,14 +14,16 @@ public class ModLanguageProvider extends FabricLanguageProvider {
     @Override
     public void generateTranslations(TranslationBuilder pBuilder) {
         pBuilder.add("death.attack." + BetterPunchingDamageTypes.BLEEDING.location().toLanguageKey(), "%1$s bled to death.");
-        pBuilder.add("death.attack." + BetterPunchingDamageTypes.INVALID_PUNCH.location().toLanguageKey(), "%1$s punched a block too hard.");
         pBuilder.add("death.attack." + BetterPunchingDamageTypes.SPLINTER.location().toLanguageKey(), "%1$s died from a splinter in their hand.");
+        pBuilder.add("death.attack." + BetterPunchingDamageTypes.INVALID_PUNCH.location().toLanguageKey() + ".block", "%1$s punched %2$s too hard.");
+        pBuilder.add("death.attack." + BetterPunchingDamageTypes.WOOD_PUNCH.location().toLanguageKey() + ".block", "%1$s discovered that %2$s is harder than their fists.");
+        pBuilder.add("death.attack." + BetterPunchingDamageTypes.CACTUS_PUNCH.location().toLanguageKey() + ".block", "%1$s pricked themselves on %2$s.");
+        pBuilder.add("death.attack." + BetterPunchingDamageTypes.GLASS_BREAK.location().toLanguageKey() + ".block", "%1$s was shattered by the consequences of breaking %2$s.");
         pBuilder.add(BetterPunchingMobEffects.BLEEDING.get(), "Bleeding");
         pBuilder.add(BetterPunchingMobEffects.SPLINTER.get(), "Splinter");
         pBuilder.add(BetterPunchingItems.FLINT_DAGGER.get(), "Flint Dagger");
         pBuilder.add(BetterPunchingItems.FLINT_HATCHET.get(), "Flint Hatchet");
         pBuilder.add(BetterPunchingItems.FLINT_PICK.get(), "Flint Pick");
         pBuilder.add(BetterPunchingItems.FLINT_SPADE.get(), "Flint Spade");
-        pBuilder.add("itemGroup.better_punching", "Better Punching");
     }
 }

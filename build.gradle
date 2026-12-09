@@ -1,9 +1,10 @@
 subprojects {
     apply plugin: 'java'
 
+    group = project.property('project_group')
+    version = project.property('mod_version')
     java.toolchain.languageVersion = JavaLanguageVersion.of(17)
     java.withSourcesJar()
-    java.withJavadocJar()
 
     jar {
         from(rootProject.file("LICENSE")) {
@@ -32,7 +33,6 @@ subprojects {
     repositories {
         mavenCentral()
         maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
-        maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" }
         maven { url = "https://dvs1.progwml6.com/files/maven/" }
         maven { url = "https://maven.blamejared.com/" }
         maven { url = "https://modmaven.dev" }
@@ -60,18 +60,27 @@ subprojects {
                           "mod_description"           : mod_description,
                           "displayURL"                : displayURL,
                           "issueTrackerURL"           : issueTrackerURL,
+                          "sources"                   : sources,
                           "updateJSONURL"             : updateJSONURL,
                           //Forge
                           "forge_version"             : forge_version,
-                          "forge_mod_version_range"   : forge_mod_version_range,
                           "forge_loader_version_range": forge_loader_version_range,
                           //Fabric
                           "fabric_version"            : fabric_version,
                           "fabric_loader_version"     : fabric_loader_version,
-                          //Parchment mappings
+                          //Dependencies
+                          "lightconfig_version"       : lightconfig_version,
+                          "nightconfig_version"       : nightconfig_version,
+                          //Parchment
                           "parchment_version"         : parchment_version,
-                          //Optional dependencies
-                          "jei_version"               : jei_version]
+                          //Optional Dependencies
+                          "modmenu_version"           : modmenu_version,
+                          "jei_version"               : jei_version,
+                          //Curse maven
+                          "jade_forge"                : jade_forge,
+                          "jade_fabric"               : jade_fabric,
+                          "mezzconfig_forge"          : mezzconfig_forge,
+                          "mezzconfig_fabric"         : mezzconfig_fabric]
 
         filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', '*.mixins.json', 'update.json']) {
             expand(properties)
@@ -79,4 +88,8 @@ subprojects {
 
         inputs.properties(properties)
     }
+}
+
+tasks.register('clean', Delete) {
+    delete layout.buildDirectory
 }

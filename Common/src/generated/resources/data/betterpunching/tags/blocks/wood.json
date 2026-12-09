@@ -1,0 +1,50 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:logs",
+    "#minecraft:planks",
+    "#minecraft:wooden_doors",
+    "#minecraft:wooden_slabs",
+    "#minecraft:wooden_stairs",
+    "#minecraft:wooden_fences",
+    "#minecraft:wooden_trapdoors",
+    "#minecraft:fence_gates",
+    "#minecraft:bamboo_blocks",
+    {
+      "id": "#c:bookshelves",
+      "required": false
+    },
+    {
+      "id": "#c:wooden_barrels",
+      "required": false
+    },
+    {
+      "id": "#forge:bookshelves",
+      "required": false
+    },
+    {
+      "id": "#forge:barrels/wooden",
+      "required": false
+    },
+    "minecraft:bamboo",
+    "minecraft:bamboo_mosaic",
+    "minecraft:bamboo_mosaic_slab",
+    "minecraft:bamboo_mosaic_stairs",
+    "minecraft:chiseled_bookshelf",
+    "minecraft:crafting_table",
+    "minecraft:chest",
+    "minecraft:trapped_chest",
+    "minecraft:composter",
+    "minecraft:cartography_table",
+    "minecraft:daylight_detector",
+    "minecraft:bee_nest",
+    "minecraft:beehive",
+    "minecraft:smithing_table",
+    "minecraft:fletching_table",
+    "minecraft:jukebox",
+    "minecraft:lectern",
+    "minecraft:loom",
+    "minecraft:mangrove_roots",
+    "minecraft:note_block"
+  ]
+}

@@ -13,10 +13,7 @@ public class SplinterEffect extends MobEffect {
 
     @Override
     public void applyEffectTick(LivingEntity pLivingEntity, int pAmplifier) {
-        pLivingEntity.hurt(
-                pLivingEntity.damageSources().source(BetterPunchingDamageTypes.SPLINTER),
-                BetterPunchingConfig.GAMEPLAY.splinterDamage.get().floatValue() * (pAmplifier + 1)
-        );
+        pLivingEntity.hurt(pLivingEntity.damageSources().source(BetterPunchingDamageTypes.SPLINTER), BetterPunchingConfig.EFFECTS.splinterDamage.get() * (pAmplifier + 1));
     }
 
     @Override
