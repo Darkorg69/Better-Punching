@@ -45,37 +45,37 @@ Each rule below shows what happens when you punch the wrong block and how to bre
 
 Bare-handed wood is blocked and applies **Splinter** and damage. Use an axe or the Flint Hatchet.
 
-<img src="https://i.postimg.cc/DyR0vHD9/wood.gif" alt="Punching wood bare-handed" width="640">
+<img src="https://raw.githubusercontent.com/Darkorg69/Better-Punching/1.20.1/docs/gifs/wood.gif" alt="Punching wood bare-handed" width="640">
 
 ### Stone and ores need a pickaxe
 
 Stone, ores, and other tool-gated blocks cannot be broken bare-handed. Wrong punches apply **Weakness**, **Mining Fatigue**, and damage.
 
-<img src="https://i.postimg.cc/8zgXVP10/stone.gif" alt="Punching stone bare-handed" width="640">
+<img src="https://raw.githubusercontent.com/Darkorg69/Better-Punching/1.20.1/docs/gifs/stone.gif" alt="Punching stone bare-handed" width="640">
 
 ### Glass shatters and cuts
 
 Glass shatters instantly. Breaking it bare-handed applies **Bleeding** and damage.
 
-<img src="https://i.postimg.cc/6pxbN59k/glass.gif" alt="Breaking glass bare-handed" width="640">
+<img src="https://raw.githubusercontent.com/Darkorg69/Better-Punching/1.20.1/docs/gifs/glass.gif" alt="Breaking glass bare-handed" width="640">
 
 ### Cactus is sharp
 
 Sneak or hold any item to harvest cactus safely. Otherwise it applies **Splinter** and damage.
 
-<img src="https://i.postimg.cc/52579d0P/cactus.gif" alt="Punching cactus bare-handed" width="640">
+<img src="https://raw.githubusercontent.com/Darkorg69/Better-Punching/1.20.1/docs/gifs/cactus.gif" alt="Punching cactus bare-handed" width="640">
 
 ### Fire fights back
 
 Fire in your punch line sets you on fire, even if you are breaking a block behind it.
 
-<img src="https://i.postimg.cc/76Xbq68S/fire.gif" alt="Punching through fire" width="640">
+<img src="https://raw.githubusercontent.com/Darkorg69/Better-Punching/1.20.1/docs/gifs/fire.gif" alt="Punching through fire" width="640">
 
 ### Lava is dangerous
 
 Punching through lava sets you on fire. Watch where you aim.
 
-<img src="https://i.postimg.cc/L61Q7ZMB/lava.gif" alt="Punching through lava" width="640">
+<img src="https://raw.githubusercontent.com/Darkorg69/Better-Punching/1.20.1/docs/gifs/lava.gif" alt="Punching through lava" width="640">
 
 <details>
 <summary>Tags used by the mod</summary>
