@@ -60,6 +60,14 @@ mixin {
     config "${mod_id}.forge.mixins.json"
 }
 
+// ModDevGradle only passes mixin.config entries to dev runs. Forge discovers mixins
+// in production through the MixinConfigs manifest attribute, so it must be added here.
+jar {
+    manifest {
+        attributes 'MixinConfigs': "${mod_id}.common.mixins.json,${mod_id}.forge.mixins.json"
+    }
+}
+
 processResources {
     from '../Common/src/main/resources'
 }
