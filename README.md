@@ -20,7 +20,7 @@ It is not just an early-game tweak — it changes how every block, tool, and car
 first days fair, while the new tool and effect rules keep block interactions realistic.
 
 **Requires Light Config:**
-[![CurseForge](https://img.shields.io/badge/CurseForge-Light%20Config-F16436?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/lightconfig)
+[![CurseForge](https://img.shields.io/badge/CurseForge-Light%20Config-F16436?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/light-config)
 ![Modrinth: coming soon](https://img.shields.io/badge/Modrinth-coming%20soon-lightgrey?logo=modrinth)
 
 <p><img style="width: 100%; height: 100%;" src="https://i.ibb.co/q9ZCqmY/line.png" alt="Line"></p>
@@ -116,7 +116,7 @@ Vanilla `requiresCorrectToolForDrops` is respected; these tags and the config li
 
 ## ⚙️ Configuration
 
-Everything is configurable through [Light Config](https://github.com/Darkorg69/LightConfig). The files are created in `serverconfig/betterpunching/` inside each
+Everything is configurable through [Light Config](https://github.com/Darkorg69/Light-Config). The files are created in `serverconfig/betterpunching/` inside each
 world and are hot-reloaded while the game is running.
 
 - `gameplay-server.toml` — wood, cactus, glass, damage, and fire behavior.
