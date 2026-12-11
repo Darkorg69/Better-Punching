@@ -2,10 +2,11 @@
   "homepage": "https://www.curseforge.com/minecraft/mc-mods/better-punching",
   "1.20.1": {
     "1.0.0": "Initial release. Requires Light Config 1.0.1.",
-    "1.0.1": "Fixed Forge mixins not loading in production, so correct-tool overrides now apply on Forge. Requires Light Config 1.0.1."
+    "1.0.1": "Fixed Forge mixins not loading in production, so correct-tool overrides now apply on Forge. Requires Light Config 1.0.1.",
+    "1.0.2": "Fixed creative tab ordering so the flint tools appear before the wooden tools, and added the flint hatchet to the Tools & Utilities tab. Requires Light Config 1.0.1."
   },
   "promos": {
-    "1.20.1-latest": "1.0.1",
-    "1.20.1-recommended": "1.0.1"
+    "1.20.1-latest": "1.0.2",
+    "1.20.1-recommended": "1.0.2"
   }
 }

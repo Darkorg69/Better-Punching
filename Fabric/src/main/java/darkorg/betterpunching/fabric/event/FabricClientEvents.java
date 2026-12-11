@@ -20,8 +20,9 @@ public class FabricClientEvents {
         }
 
         if (pCreativeModeTab == BuiltInRegistries.CREATIVE_MODE_TAB.get(CreativeModeTabs.TOOLS_AND_UTILITIES)) {
-            pEntries.addBefore(Items.WOODEN_PICKAXE, BetterPunchingItems.FLINT_PICK.get());
             pEntries.addBefore(Items.WOODEN_SHOVEL, BetterPunchingItems.FLINT_SPADE.get());
+            pEntries.addBefore(Items.WOODEN_SHOVEL, BetterPunchingItems.FLINT_PICK.get());
+            pEntries.addBefore(Items.WOODEN_SHOVEL, BetterPunchingItems.FLINT_HATCHET.get());
         }
     }
 }

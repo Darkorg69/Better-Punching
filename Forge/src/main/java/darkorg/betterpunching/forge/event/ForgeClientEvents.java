@@ -22,8 +22,9 @@ public class ForgeClientEvents {
         }
 
         if (pEvent.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            pEvent.getEntries().putBefore(Items.WOODEN_PICKAXE.getDefaultInstance(), FLINT_PICK.get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             pEvent.getEntries().putBefore(Items.WOODEN_SHOVEL.getDefaultInstance(), FLINT_SPADE.get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            pEvent.getEntries().putBefore(Items.WOODEN_SHOVEL.getDefaultInstance(), FLINT_PICK.get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            pEvent.getEntries().putBefore(Items.WOODEN_SHOVEL.getDefaultInstance(), FLINT_HATCHET.get().getDefaultInstance(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         }
     }
 }
