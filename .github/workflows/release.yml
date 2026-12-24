@@ -182,5 +182,3 @@ jobs:
           tag_name: ${{ github.ref_name }}
           name: "Release ${{ steps.meta.outputs.version }} for Minecraft ${{ steps.meta.outputs.mc }}"
           body_path: mod/changelog.md
-          files: mod/artifacts/*.jar
-          fail_on_unmatched_files: true
