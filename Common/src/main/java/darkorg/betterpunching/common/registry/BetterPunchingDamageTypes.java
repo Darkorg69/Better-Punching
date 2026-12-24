@@ -15,6 +15,6 @@ public class BetterPunchingDamageTypes {
     public static final ResourceKey<DamageType> INVALID_PUNCH = register("invalid_punch");
 
     private static ResourceKey<DamageType> register(String pName) {
-        return ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(BetterPunching.MOD_ID, pName));
+        return ResourceKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath(BetterPunching.MOD_ID, pName));
     }
 }

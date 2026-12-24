@@ -8,20 +8,20 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 @Mixin(value = Player.class, priority = 999)
 public abstract class MixinPlayer {
     /**
-     * Fabric bridge: replays the captured vanilla speed through
+     * Fabric bridge: replays the computed vanilla speed through
      * {@link FabricPlayerEvent#GET_DESTROY_SPEED}.
      */
-    @Inject(method = "getDestroySpeed", at = @At(value = "RETURN"), cancellable = true, locals = LocalCapture.CAPTURE_FAILSOFT)
-    public void Player_getDestroySpeed(BlockState pBlockState, CallbackInfoReturnable<Float> pCallbackInfoReturnable, float pOriginalSpeed) {
+    @Inject(method = "getDestroySpeed", at = @At(value = "RETURN"), cancellable = true)
+    private void betterpunching$getDestroySpeed(BlockState pBlockState, CallbackInfoReturnable<Float> pCallbackInfoReturnable) {
         Player player = (Player) (Object) this;
-        float modifiedSpeed = FabricPlayerEvent.GET_DESTROY_SPEED.invoker().onGetDestroySpeed(player.getCommandSenderWorld(), player, pBlockState, pOriginalSpeed);
+        float originalSpeed = pCallbackInfoReturnable.getReturnValue();
+        float modifiedSpeed = FabricPlayerEvent.GET_DESTROY_SPEED.invoker().onGetDestroySpeed(player.level(), player, pBlockState, originalSpeed);
 
-        if (modifiedSpeed != pOriginalSpeed) {
+        if (modifiedSpeed != originalSpeed) {
             pCallbackInfoReturnable.setReturnValue(modifiedSpeed);
         }
     }

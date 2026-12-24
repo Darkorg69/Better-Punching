@@ -5,8 +5,13 @@
     "1.0.1": "Fixed Forge mixins not loading in production, so correct-tool overrides now apply on Forge. Requires Light Config 1.0.1.",
     "1.0.2": "Fixed creative tab ordering so the flint tools appear before the wooden tools, and added the flint hatchet to the Tools & Utilities tab. Requires Light Config 1.0.1."
   },
+  "1.21.1": {
+    "26.1": "Initial 1.21.1 release for Fabric and NeoForge. Requires Light Config 26.1 or later."
+  },
   "promos": {
     "1.20.1-latest": "1.0.2",
-    "1.20.1-recommended": "1.0.2"
+    "1.20.1-recommended": "1.0.2",
+    "1.21.1-latest": "26.1",
+    "1.21.1-recommended": "26.1"
   }
 }

@@ -17,13 +17,13 @@ public abstract class BetterPunchingTags {
         public static final TagKey<Block> REQUIRES_CORRECT_TOOL = createTag("requires_correct_tool");
 
         private static TagKey<Block> createTag(String pName) {
-            return TagKey.create(Registries.BLOCK, new ResourceLocation(BetterPunching.MOD_ID, pName));
+            return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(BetterPunching.MOD_ID, pName));
         }
     }
 
     public static class Items {
         private static TagKey<Item> createTag(String pName) {
-            return TagKey.create(Registries.ITEM, new ResourceLocation(BetterPunching.MOD_ID, pName));
+            return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(BetterPunching.MOD_ID, pName));
         }
     }
 }

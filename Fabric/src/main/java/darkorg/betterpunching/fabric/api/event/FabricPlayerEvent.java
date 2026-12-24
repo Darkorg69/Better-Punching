@@ -7,7 +7,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Fabric-only break-speed hook; Forge uses {@code PlayerEvent.BreakSpeed} instead.
+ * Fabric-only break-speed hook; NeoForge uses {@code PlayerEvent.BreakSpeed} instead.
  */
 public final class FabricPlayerEvent {
     public static final Event<GetDestroySpeed> GET_DESTROY_SPEED = EventFactory.createArrayBacked(GetDestroySpeed.class, pCallbacks -> {

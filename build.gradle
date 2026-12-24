@@ -1,9 +1,14 @@
 subprojects {
+    tasks.withType(AbstractArchiveTask).configureEach {
+        archiveVersion = ''
+    }
+
     apply plugin: 'java'
+    apply plugin: 'maven-publish'
 
     group = project.property('project_group')
     version = project.property('mod_version')
-    java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+    java.toolchain.languageVersion = JavaLanguageVersion.of(21)
     java.withSourcesJar()
 
     jar {
@@ -32,57 +37,59 @@ subprojects {
 
     repositories {
         mavenCentral()
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://maven.neoforged.net/releases' }
         maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
-        maven { url = "https://dvs1.progwml6.com/files/maven/" }
-        maven { url = "https://maven.blamejared.com/" }
-        maven { url = "https://modmaven.dev" }
-        maven { url = "https://www.cursemaven.com" }
+        maven { url = 'https://maven.parchmentmc.org' }
+        maven { url = 'https://maven.blamejared.com/' }
+        maven { url = 'https://api.modrinth.com/maven' }
+        maven { url = 'https://maven.terraformersmc.com/releases/' }
+        maven { url = 'https://jitpack.io' }
     }
 
     tasks.withType(JavaCompile).configureEach {
         it.options.encoding = 'UTF-8'
-        it.options.getRelease().set(17)
+        it.options.getRelease().set(21)
     }
 
     processResources {
-        def properties = ["projectGroup"              : project.group,
+        def properties = ["projectGroup"                    : project.group,
                           //Mod
-                          "mod_id"                    : mod_id,
-                          "mod_version"               : mod_version,
-                          "mod_name"                  : mod_name,
+                          "mod_id"                          : mod_id,
+                          "mod_version"                     : mod_version,
+                          "mod_name"                        : mod_name,
                           //Minecraft
-                          "minecraft_version"         : minecraft_version,
-                          "minecraft_version_range"   : minecraft_version_range,
+                          "minecraft_version"               : minecraft_version,
+                          "fabric_minecraft_version_range"  : fabric_minecraft_version_range,
+                          "neoforge_minecraft_version_range": neoforge_minecraft_version_range,
                           //Common
-                          "authors"                   : authors,
-                          "license"                   : license,
-                          "credits"                   : credits,
-                          "mod_description"           : mod_description,
-                          "displayURL"                : displayURL,
-                          "issueTrackerURL"           : issueTrackerURL,
-                          "sources"                   : sources,
-                          "updateJSONURL"             : updateJSONURL,
-                          //Forge
-                          "forge_version"             : forge_version,
-                          "forge_loader_version_range": forge_loader_version_range,
+                          "authors"                         : authors,
+                          "license"                         : license,
+                          "credits"                         : credits,
+                          "mod_description"                 : mod_description,
+                          "displayURL"                      : displayURL,
+                          "issueTrackerURL"                 : issueTrackerURL,
+                          "sources"                         : sources,
+                          "updateJSONURL"                   : updateJSONURL,
                           //Fabric
-                          "fabric_version"            : fabric_version,
-                          "fabric_loader_version"     : fabric_loader_version,
-                          //Dependencies
-                          "lightconfig_version"       : lightconfig_version,
-                          "nightconfig_version"       : nightconfig_version,
+                          "fabric_version"                  : fabric_version,
+                          "fabric_loader_version"           : fabric_loader_version,
+                          //NeoForge
+                          "neoforge_version"                : neoforge_version,
+                          "neoforge_loader_version_range"   : neoforge_loader_version_range,
                           //Parchment
-                          "parchment_version"         : parchment_version,
-                          //Optional Dependencies
-                          "modmenu_version"           : modmenu_version,
-                          "jei_version"               : jei_version,
-                          //Curse maven
-                          "jade_forge"                : jade_forge,
-                          "jade_fabric"               : jade_fabric,
-                          "mezzconfig_forge"          : mezzconfig_forge,
-                          "mezzconfig_fabric"         : mezzconfig_fabric]
+                          "parchment_version"               : parchment_version,
+                          //Dependencies
+                          "lightconfig_version"             : lightconfig_version,
+                          "nightconfig_version"             : nightconfig_version,
+                          //Development runtime dependencies
+                          "modmenu_version"                 : modmenu_version,
+                          "jei_version"                     : jei_version,
+                          "mezzconfig_version"              : mezzconfig_version,
+                          "jade_version_fabric"             : jade_version_fabric,
+                          "jade_version_neoforge"           : jade_version_neoforge]
 
-        filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', '*.mixins.json', 'update.json']) {
+        filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/neoforge.mods.toml', '*.mixins.json', 'update.json']) {
             expand(properties)
         }
 

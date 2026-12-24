@@ -30,7 +30,12 @@ public final class BlockChecks {
     }
 
     public static boolean isGlass(BlockState pState) {
-        return (pState.is(BetterPunchingTags.Blocks.GLASS) || pState.getBlock() instanceof AbstractGlassBlock || pState.is(Blocks.GLASS_PANE) || pState.getBlock() instanceof StainedGlassPaneBlock || ConfigLists.matches(BetterPunchingConfig.BLOCK_CHECKS.glassWhitelist, pState)) &&
+        return (
+                pState.is(BetterPunchingTags.Blocks.GLASS) || pState.is(Blocks.GLASS_PANE) || pState.is(Blocks.TINTED_GLASS) ||
+                pState.getBlock() instanceof StainedGlassPaneBlock || pState.getBlock() instanceof StainedGlassBlock ||
+                ConfigLists.matches(BetterPunchingConfig.BLOCK_CHECKS.glassWhitelist, pState)
+        )
+                &&
                 !ConfigLists.matches(BetterPunchingConfig.BLOCK_CHECKS.glassBlacklist, pState);
     }
 }

@@ -1,6 +1,5 @@
-// Common is intentionally NOT a Gradle subproject (see settings.gradle).
-// Its sources are compiled directly into Fabric (as a source dir) and Forge
-// (via the compileJava source), so it needs no plugin or Minecraft dependency.
+// Common is source-only. Its sources are compiled directly into each loader module
+// (Fabric via srcDir, NeoForge via srcDir), so it needs no Minecraft plugin.
 plugins {
     id 'java'
 }

@@ -1,9 +1,9 @@
-// 1.20.1	2026-12-08T19:25:41.1800886	Better Punching/Recipes
-44f6614403d039c2bb6942a1bede84b2ae0cc60f data\betterpunching\recipes\flint_pick.json
-da5077c7533d01a308cb048f1d58a9b2a25fb38b data\betterpunching\advancements\recipes\combat\flint_dagger.json
-7288cdfa0104bfe4476d5b07d2a41d8456bc8f80 data\betterpunching\advancements\recipes\tools\flint_pick.json
-e3a258631e37948cd89e93d8280b5b9aed123ca3 data\betterpunching\recipes\flint_hatchet.json
-4dd41c7e945e010a00d3b14203e46dbc35bacf89 data\betterpunching\advancements\recipes\tools\flint_spade.json
-375272e473c797b94c196602932af8413669d6d9 data\betterpunching\advancements\recipes\tools\flint_hatchet.json
-5c79eb0a212a8a3428c7fdc2ae01f1bc0cb0599f data\betterpunching\recipes\flint_dagger.json
-37ecca10e047b587a63bd15e6760c9a34bb38289 data\betterpunching\recipes\flint_spade.json
+// 1.21.1	2026-12-15T02:10:30.2656568	Better Punching/Recipes
+2db60a95767acec01504272f73c9f45675d5f08f data\betterpunching\recipe\flint_hatchet.json
+f726a59d1871ede4b9d692c5e5142d0efc825560 data\betterpunching\recipe\flint_pick.json
+764e88add66a2a69312f1713afc3e7bc4403365c data\betterpunching\advancement\recipes\tools\flint_hatchet.json
+cd7100748ec2e2e90dd57ed1c8a7ab2baad06647 data\betterpunching\advancement\recipes\tools\flint_pick.json
+09e30facaef58a8d90f7b2cc6fb8cd6bd16ab314 data\betterpunching\advancement\recipes\tools\flint_spade.json
+d90828a4717009f233c1b941db52941260694f79 data\betterpunching\recipe\flint_spade.json
+8d729ba2111123eeaf1e28d08a71d6212376e7bd data\betterpunching\recipe\flint_dagger.json
+1d62cae209f0cea0eff8ee4cdc896823010e724e data\betterpunching\advancement\recipes\combat\flint_dagger.json

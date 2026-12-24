@@ -76,6 +76,6 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
     }
 
     private static TagKey<Block> optionalTag(String pNamespace, String pPath) {
-        return TagKey.create(Registries.BLOCK, new ResourceLocation(pNamespace, pPath));
+        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(pNamespace, pPath));
     }
 }

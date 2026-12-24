@@ -1,0 +1,89 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+base {
+    archivesName = "${mod_id}-${mod_version}-neoforge-${minecraft_version}"
+}
+
+neoForge {
+    version = project.neoforge_version
+
+    parchment {
+        mappingsVersion = project.parchment_version
+        minecraftVersion = project.minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+            gameDirectory = file('run')
+        }
+        server {
+            server()
+            gameDirectory = file('run')
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        create(mod_id) {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+def lightConfigJitPackVersion = "${lightconfig_version}-${minecraft_version}"
+
+dependencies {
+    compileOnly "com.github.Darkorg69.LightConfig:light-config-neoforge:${lightConfigJitPackVersion}"
+    compileOnly "net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7"
+    localRuntime "com.github.Darkorg69.LightConfig:light-config-neoforge:${lightConfigJitPackVersion}"
+
+    // Development runtime mods (not published or bundled).
+    localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}") {
+        transitive = false
+    }
+    localRuntime "maven.modrinth:jade:${jade_version_neoforge}"
+    localRuntime "net.mezzdev.config:mezz_config-1.21.1-neoforge:${mezzconfig_version}"
+}
+
+// Common is source-only, compiled directly into this module.
+sourceSets.main.java.srcDir '../Common/src/main/java'
+sourceSets.main.resources {
+    srcDir '../Common/src/main/resources'
+    srcDir '../Common/src/generated/resources'
+    exclude '.cache/**'
+}
+
+def neoforgeLibs = rootProject.layout.buildDirectory.dir("libs/neoforge")
+
+// NeoForge uses official mappings, so the shared common mixin config must not
+// refer to Fabric's generated refmap.
+tasks.named('processResources') {
+    filesMatching('*.common.mixins.json') {
+        filter { line ->
+            line.contains('"refmap"') ? null : line
+        }
+    }
+}
+
+jar {
+    destinationDirectory.set(neoforgeLibs)
+    exclude "${mod_id}.refmap.json"
+}
+
+tasks.register('neoforgeSourcesJar', Jar) {
+    archiveBaseName = "${mod_id}-${mod_version}-neoforge-${minecraft_version}"
+    archiveClassifier = 'sources'
+    destinationDirectory.set(neoforgeLibs)
+    from sourceSets.main.allSource
+}
+
+tasks.named('assemble') {
+    dependsOn 'neoforgeSourcesJar'
+}

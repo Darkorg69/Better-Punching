@@ -1,18 +1,21 @@
 package darkorg.betterpunching.fabric.datagen.client;
 
 import darkorg.betterpunching.common.registry.BetterPunchingDamageTypes;
-import darkorg.betterpunching.common.registry.BetterPunchingMobEffects;
 import darkorg.betterpunching.common.registry.BetterPunchingItems;
+import darkorg.betterpunching.common.registry.BetterPunchingMobEffects;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.minecraft.core.HolderLookup;
+
+import java.util.concurrent.CompletableFuture;
 
 public class ModLanguageProvider extends FabricLanguageProvider {
-    public ModLanguageProvider(FabricDataOutput pOutput) {
-        super(pOutput);
+    public ModLanguageProvider(FabricDataOutput pOutput, CompletableFuture<HolderLookup.Provider> pProvider) {
+        super(pOutput, pProvider);
     }
 
     @Override
-    public void generateTranslations(TranslationBuilder pBuilder) {
+    public void generateTranslations(HolderLookup.Provider pProvider, TranslationBuilder pBuilder) {
         pBuilder.add("death.attack." + BetterPunchingDamageTypes.BLEEDING.location().toLanguageKey(), "%1$s bled to death.");
         pBuilder.add("death.attack." + BetterPunchingDamageTypes.SPLINTER.location().toLanguageKey(), "%1$s died from a splinter in their hand.");
         pBuilder.add("death.attack." + BetterPunchingDamageTypes.INVALID_PUNCH.location().toLanguageKey() + ".block", "%1$s punched %2$s too hard.");

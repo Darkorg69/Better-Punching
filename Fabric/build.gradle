@@ -3,7 +3,7 @@ plugins {
 }
 
 base {
-    archivesName = "${mod_id}-${minecraft_version}-fabric"
+    archivesName = "${mod_id}-${mod_version}-fabric-${minecraft_version}"
 }
 
 fabricApi {
@@ -12,21 +12,10 @@ fabricApi {
     }
 }
 
-repositories {
-    maven { url = 'https://jitpack.io' }
-    maven {
-        name = 'ParchmentMC'
-        url = 'https://maven.parchmentmc.org'
-    }
-    maven {
-        name = 'TerraformersMC'
-        url = "https://maven.terraformersmc.com/releases/"
-    }
-}
+def lightConfigJitPackVersion = "${lightconfig_version}-${minecraft_version}"
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-
     mappings loom.layered() {
         officialMojangMappings()
         parchment("org.parchmentmc.data:parchment-${minecraft_version}:${parchment_version}@zip")
@@ -34,23 +23,25 @@ dependencies {
 
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
-    modImplementation "com.github.Darkorg69.LightConfig:lightconfig-fabric:${lightconfig_version}"
 
-    // The JitPack Light Config Fabric artifact does not bundle night-config, so provide it in dev.
+    modImplementation "com.github.Darkorg69.LightConfig:light-config-fabric:${lightConfigJitPackVersion}"
+
+    // Development runs need NightConfig on the classpath because Loom does not load jar-in-jar dependencies.
     implementation "com.electronwill.night-config:core:${nightconfig_version}"
     implementation "com.electronwill.night-config:toml:${nightconfig_version}"
 
-    modRuntimeOnly("com.terraformersmc:modmenu:${modmenu_version}") {
-        exclude(module: "fabric-api")
+    // Development runtime mods (not published or bundled).
+    modLocalRuntime("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}") {
+        transitive = false
     }
-    modRuntimeOnly("curse.maven:jade-324717:${jade_fabric}")
-    modRuntimeOnly("curse.maven:mezzconfig-1689768:${mezzconfig_fabric}")
-    modRuntimeOnly("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}")
+    modLocalRuntime "maven.modrinth:jade:${jade_version_fabric}"
+    modLocalRuntime "net.mezzdev.config:mezz_config-1.21.1-fabric:${mezzconfig_version}"
+    modLocalRuntime("com.terraformersmc:modmenu:${modmenu_version}") {
+        exclude(group: "net.fabricmc.fabric-api")
+    }
 }
 
 loom {
-    accessWidenerPath.set(file('../Common/src/main/resources/betterpunching.accesswidener'))
-
     mixin {
         defaultRefmapName.set("${mod_id}.refmap.json")
         useLegacyMixinAp.set(true)
@@ -75,8 +66,18 @@ loom {
 sourceSets {
     main {
         java { srcDir '../Common/src/main/java' }
-        resources { srcDir '../Common/src/main/resources' }
+        resources {
+            srcDir '../Common/src/main/resources'
+            exclude '.cache/**'
+            exclude "${mod_id}.neoforge.mixins.json"
+        }
     }
+}
+
+tasks.withType(JavaExec).configureEach {
+    javaLauncher.set(javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(21)
+    })
 }
 
 def fabricLibs = rootProject.layout.buildDirectory.dir("libs/fabric")
@@ -85,22 +86,25 @@ def commonLibs = rootProject.layout.buildDirectory.dir("libs/common")
 remapJar {
     destinationDirectory.set(fabricLibs)
 }
+
 tasks.register('fabricSourcesJar', Jar) {
-    archiveBaseName = "${mod_id}-${minecraft_version}-fabric"
+    archiveBaseName = "${mod_id}-${mod_version}-fabric-${minecraft_version}"
     archiveClassifier = 'sources'
     destinationDirectory.set(fabricLibs)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from sourceSets.main.allSource
 }
 
 tasks.register('commonJar', Jar) {
-    archiveBaseName = "${mod_id}-${minecraft_version}-common"
+    archiveBaseName = "${mod_id}-${mod_version}-common-${minecraft_version}"
     destinationDirectory.set(commonLibs)
     from(sourceSets.main.output) {
         include 'darkorg/betterpunching/common/**'
     }
 }
+
 tasks.register('commonSourcesJar', Jar) {
-    archiveBaseName = "${mod_id}-${minecraft_version}-common"
+    archiveBaseName = "${mod_id}-${mod_version}-common-${minecraft_version}"
     archiveClassifier = 'sources'
     destinationDirectory.set(commonLibs)
     from fileTree('../Common/src/main/java')

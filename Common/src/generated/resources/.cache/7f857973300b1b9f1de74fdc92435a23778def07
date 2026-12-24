@@ -1,0 +1,7 @@
+// 1.21.1	2026-12-15T02:10:30.2646578	Better Punching/Better Punching Damage Types
+645c8975258e685d2f10d813c3d784d3a2f487bd data\betterpunching\damage_type\wood_punch.json
+bd6d5da1badf1c506d6bd70f2a6fd8fbfc80f38e data\betterpunching\damage_type\splinter.json
+0d128939bc4cf834c40c1b9d10ffd6ae29c0a0a6 data\betterpunching\damage_type\glass_break.json
+eb51cf7bb81aab8c52e70733fce86e4434a847e1 data\betterpunching\damage_type\invalid_punch.json
+27a72090bb1bd297dd56dcaefe78decf845b2ea8 data\betterpunching\damage_type\bleeding.json
+33eaa3f5b5e4c59b71befe4693793eb278e6c33e data\betterpunching\damage_type\cactus_punch.json

@@ -12,12 +12,13 @@ public class BleedingEffect extends MobEffect {
     }
 
     @Override
-    public void applyEffectTick(LivingEntity pLivingEntity, int pAmplifier) {
+    public boolean applyEffectTick(LivingEntity pLivingEntity, int pAmplifier) {
         pLivingEntity.hurt(pLivingEntity.damageSources().source(BetterPunchingDamageTypes.BLEEDING), BetterPunchingConfig.EFFECTS.bleedingDamage.get() * (pAmplifier + 1));
+        return true;
     }
 
     @Override
-    public boolean isDurationEffectTick(int pDuration, int pAmplifier) {
+    public boolean shouldApplyEffectTickThisTick(int pDuration, int pAmplifier) {
         int i = 40 >> pAmplifier;
         if (i > 0) {
             return pDuration % i == 0;

@@ -8,6 +8,7 @@ import darkorg.betterpunching.common.util.BlockChecks;
 import darkorg.betterpunching.common.util.HotChecks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -41,7 +42,7 @@ public final class ModEvents {
                 && !itemStack.isCorrectToolForDrops(pBlockState)) {
             if (itemStack.isEmpty()) {
                 if (BetterPunchingConfig.EFFECTS.splinterFromWood.get()) {
-                    applyEffect(pPlayer, BetterPunchingMobEffects.SPLINTER.get(), BetterPunchingConfig.EFFECTS.splinterDuration.get());
+                    applyEffect(pPlayer, holderOf(BetterPunchingMobEffects.SPLINTER.get()), BetterPunchingConfig.EFFECTS.splinterDuration.get());
                 }
                 applyInvalidPunch(pPlayer, pBlockState, BetterPunchingDamageTypes.WOOD_PUNCH,
                         BetterPunchingConfig.GAMEPLAY.woodPunchDamage.get(),
@@ -55,7 +56,7 @@ public final class ModEvents {
                 && !pPlayer.isCrouching()
                 && itemStack.isEmpty()) {
             if (BetterPunchingConfig.EFFECTS.splinterFromCactus.get()) {
-                applyEffect(pPlayer, BetterPunchingMobEffects.SPLINTER.get(), BetterPunchingConfig.EFFECTS.splinterDuration.get());
+                applyEffect(pPlayer, holderOf(BetterPunchingMobEffects.SPLINTER.get()), BetterPunchingConfig.EFFECTS.splinterDuration.get());
             }
             applyInvalidPunch(pPlayer, pBlockState, BetterPunchingDamageTypes.CACTUS_PUNCH,
                     BetterPunchingConfig.GAMEPLAY.cactusPunchDamage.get(),
@@ -87,7 +88,7 @@ public final class ModEvents {
         }
 
         if (BetterPunchingConfig.EFFECTS.bleedingEffect.get()) {
-            applyEffect(pPlayer, BetterPunchingMobEffects.BLEEDING.get(), BetterPunchingConfig.EFFECTS.bleedingDuration.get());
+            applyEffect(pPlayer, holderOf(BetterPunchingMobEffects.BLEEDING.get()), BetterPunchingConfig.EFFECTS.bleedingDuration.get());
         }
 
         applyInvalidPunch(pPlayer, pBlockState, BetterPunchingDamageTypes.GLASS_BREAK,
@@ -157,15 +158,19 @@ public final class ModEvents {
         if (pSeconds <= 0 || !(pPlayer instanceof ServerPlayer pServerPlayer)) {
             return;
         }
-        pServerPlayer.setSecondsOnFire(pSeconds);
+        pServerPlayer.igniteForSeconds(pSeconds);
     }
 
-    private static void applyEffect(Player pPlayer, MobEffect pEffect, int pDurationSeconds) {
+    private static void applyEffect(Player pPlayer, Holder<MobEffect> pEffect, int pDurationSeconds) {
         if (pDurationSeconds <= 0 || !(pPlayer instanceof ServerPlayer pServerPlayer)) {
             return;
         }
 
         pServerPlayer.addEffect(new MobEffectInstance(pEffect, pDurationSeconds * 20, 0, false, false, true));
+    }
+
+    private static Holder<MobEffect> holderOf(MobEffect pEffect) {
+        return BuiltInRegistries.MOB_EFFECT.wrapAsHolder(pEffect);
     }
 
     private static void applyDamage(Player pPlayer, ResourceKey<DamageType> pDamageType, float pDamage, BlockState pBlockState) {
