@@ -6,7 +6,7 @@ on:
       - '*-*'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   publish:
@@ -175,10 +175,3 @@ jobs:
           retry-attempts: 3
           retry-delay: 10000
           fail-mode: fail
-
-      - name: Create GitHub release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.ref_name }}
-          name: "Release ${{ steps.meta.outputs.version }} for Minecraft ${{ steps.meta.outputs.mc }}"
-          body_path: mod/changelog.md
