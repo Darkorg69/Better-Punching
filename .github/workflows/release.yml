@@ -1,0 +1,181 @@
+name: Publish to CurseForge and Modrinth
+
+on:
+  push:
+    tags:
+      - '*-*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: Production
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          path: mod
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Resolve release metadata
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          if [[ "$tag" != *-* ]]; then
+            echo "::error::Release tag must look like <mod-version>-<minecraft-version>, got '$tag'"
+            exit 1
+          fi
+          version="${tag%-*}"
+          mc="${tag##*-}"
+          case "$mc" in
+            1.20.1)
+              secondary="forge"
+              secondary_label="Forge"
+              second_task="Forge"
+              java="17"
+              ;;
+            1.21.1)
+              secondary="neoforge"
+              secondary_label="NeoForge"
+              second_task="NeoForge"
+              java="21"
+              ;;
+            26.*)
+              secondary="neoforge"
+              secondary_label="NeoForge"
+              second_task="NeoForge"
+              java="25"
+              ;;
+            *)
+              echo "::error::Unsupported Minecraft version '$mc' in release tag '$tag'"
+              exit 1
+              ;;
+          esac
+          {
+            echo "version=$version"
+            echo "mc=$mc"
+            echo "secondary=$secondary"
+            echo "secondary_label=$secondary_label"
+            echo "second_task=$second_task"
+            echo "java=$java"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Generate changelog
+        working-directory: mod
+        run: |
+          set -euo pipefail
+          repo_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+          previous_tag="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
+          if [[ -n "$previous_tag" ]]; then
+            range="${previous_tag}..${GITHUB_REF_NAME}"
+          else
+            range="${GITHUB_REF_NAME}"
+          fi
+          format="* [%s](${repo_url}/commit/%H)"
+          if ! git log --reverse --pretty=format:"$format" "$range" > changelog.md; then
+            echo "::error::Failed to generate changelog"
+            exit 1
+          fi
+          if [[ ! -s changelog.md ]]; then
+            echo "::error::No commits found for changelog"
+            exit 1
+          fi
+          echo >> changelog.md
+          cat changelog.md
+
+      - name: Build mod
+        working-directory: mod
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew :Fabric:build ":${SECOND_TASK}:build" --no-daemon --console=plain
+        env:
+          SECOND_TASK: ${{ steps.meta.outputs.second_task }}
+
+      - name: Collect release jars
+        working-directory: mod
+        run: |
+          set -euo pipefail
+          rm -rf artifacts
+          mkdir -p artifacts
+          secondary="${SECONDARY}"
+          for dir in build/libs/fabric "build/libs/${secondary}"; do
+            if [ ! -d "$dir" ]; then
+              echo "::error::Missing build output directory: $dir"
+              exit 1
+            fi
+            find "$dir" -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' -exec cp -v {} artifacts/ \;
+          done
+          fabric_count=$(find artifacts -maxdepth 1 -type f -name '*-fabric-*.jar' | wc -l)
+          other_count=$(find artifacts -maxdepth 1 -type f -name "*-${secondary}-*.jar" | wc -l)
+          if [ "$fabric_count" -ne 1 ] || [ "$other_count" -ne 1 ]; then
+            echo "::error::Expected one Fabric jar and one ${secondary} jar, found ${fabric_count} and ${other_count}"
+            ls -la artifacts
+            exit 1
+          fi
+          ls -la artifacts
+        env:
+          SECONDARY: ${{ steps.meta.outputs.secondary }}
+
+      - name: Publish Fabric build
+        uses: Kira-NT/mc-publish@v3
+        with:
+          curseforge-id: '531064'
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          modrinth-id: '75Kk68e5'
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: mod/artifacts/*-fabric-*.jar
+          name: "${{ steps.meta.outputs.version }} for Fabric ${{ steps.meta.outputs.mc }}"
+          version: "${{ steps.meta.outputs.version }}"
+          version-type: release
+          changelog-file: mod/changelog.md
+          loaders: fabric
+          game-versions: "${{ steps.meta.outputs.mc }}"
+          environment: "client | server"
+          java: "${{ steps.meta.outputs.java }}"
+          retry-attempts: 3
+          retry-delay: 10000
+          fail-mode: fail
+
+      - name: Publish ${{ steps.meta.outputs.secondary_label }} build
+        uses: Kira-NT/mc-publish@v3
+        with:
+          curseforge-id: '531064'
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          modrinth-id: '75Kk68e5'
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: mod/artifacts/*-${{ steps.meta.outputs.secondary }}-*.jar
+          name: "${{ steps.meta.outputs.version }} for ${{ steps.meta.outputs.secondary_label }} ${{ steps.meta.outputs.mc }}"
+          version: "${{ steps.meta.outputs.version }}"
+          version-type: release
+          changelog-file: mod/changelog.md
+          loaders: ${{ steps.meta.outputs.secondary }}
+          game-versions: "${{ steps.meta.outputs.mc }}"
+          environment: "client | server"
+          java: "${{ steps.meta.outputs.java }}"
+          retry-attempts: 3
+          retry-delay: 10000
+          fail-mode: fail
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: "Release ${{ steps.meta.outputs.version }} for Minecraft ${{ steps.meta.outputs.mc }}"
+          body_path: mod/changelog.md
+          files: mod/artifacts/*.jar
+          fail_on_unmatched_files: true
