@@ -76,10 +76,15 @@ jobs:
 
       - name: Generate changelog
         working-directory: mod
+        env:
+          MC: ${{ steps.meta.outputs.mc }}
         run: |
           set -euo pipefail
           repo_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
-          previous_tag="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
+          previous_tag="$(git describe --tags --abbrev=0 --match "*-${MC}" "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
+          if [[ -z "$previous_tag" ]]; then
+            previous_tag="$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)"
+          fi
           if [[ -n "$previous_tag" ]]; then
             range="${previous_tag}..${GITHUB_REF_NAME}"
           else
